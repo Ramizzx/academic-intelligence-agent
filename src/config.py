@@ -11,7 +11,7 @@ load_dotenv(ROOT / ".env")
 ARTIFACTS = Path(os.environ.get("AIA_ARTIFACTS_DIR") or ROOT / "artifacts").resolve()
 DATABASE = ARTIFACTS / "academic.duckdb"
 KNOWLEDGE = ROOT / "knowledge_base"
-AGENT_LOG = ARTIFACTS / "agent_runs.jsonl"
+AGENT_LOG = Path(os.environ.get("AIA_AGENT_LOG_PATH") or ARTIFACTS / "agent_runs.jsonl")
 REPORTS = ARTIFACTS / "reports"
 READY = ARTIFACTS / "ready.json"
 

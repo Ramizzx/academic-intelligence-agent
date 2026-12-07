@@ -1,0 +1,14 @@
+**/.env
+**/.env.*
+**/secrets.toml
+**/__pycache__/
+**/*.py[cod]
+.git/
+.github/
+.pytest_cache/
+.venv/
+.vercel/
+artifacts/
+docs/
+reports/
+tests/

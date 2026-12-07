@@ -1,0 +1,31 @@
+FROM python:3.12-slim-bookworm
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OPENBLAS_NUM_THREADS=2 \
+    OMP_NUM_THREADS=2 \
+    AIA_AGENT_LOG_PATH=/tmp/aia-agent-runs.jsonl
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt ./
+RUN sed 's/^xgboost==/xgboost-cpu==/' requirements.txt > /tmp/requirements-vercel.txt \
+    && python -m pip install --no-cache-dir -r /tmp/requirements-vercel.txt \
+    && python -m pip check \
+    && rm /tmp/requirements-vercel.txt
+
+COPY app.py ./
+COPY .streamlit/ .streamlit/
+COPY assets/ assets/
+COPY knowledge_base/ knowledge_base/
+COPY pages/ pages/
+COPY scripts/bootstrap.py scripts/bootstrap.py
+COPY src/ src/
+
+RUN python scripts/bootstrap.py
+
+CMD ["sh", "-c", "exec python -m streamlit run app.py --server.address=0.0.0.0 --server.port=${PORT:-80} --server.fileWatcherType=none"]
