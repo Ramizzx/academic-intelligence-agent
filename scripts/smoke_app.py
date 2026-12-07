@@ -33,7 +33,20 @@ if __name__ == "__main__":
         _assert_clean(app, name)
         if name == "overview":
             assert any(metric.label == "Total learners" and metric.value == "5,000" for metric in app.metric)
+            assert _button(app, "Investigate attendance")
+        if name == "learners":
+            _button(app, "Save to watchlist").click().run()
+            _assert_clean(app, "watchlist save")
+            assert any(metric.label == "Watchlist" and metric.value == "1" for metric in app.metric)
+            app.toggle(key="learners_watchlist_only").set_value(True).run()
+            _assert_clean(app, "watchlist filter")
+            assert len(app.get("download_button")) == 1
+            _button(app, "Remove from watchlist").click().run()
+            _assert_clean(app, "watchlist removal")
+            assert any("Your watchlist is empty" in entry.value for entry in app.info)
         if name == "cohorts":
+            assert app.selectbox(key="cohort_pair_reference").value != app.selectbox(key="cohort_pair_comparison").value
+            assert len(app.get("download_button")) == 1
             app.selectbox(key="cohorts_cohort").set_value("C25")
             _button(app, "Investigate KPI change").click().run()
             _assert_clean(app, "investigation")

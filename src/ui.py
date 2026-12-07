@@ -1,5 +1,6 @@
 """Shared presentation controls for the Streamlit pages."""
 
+from datetime import date
 from html import escape
 
 import pandas as pd
@@ -12,17 +13,18 @@ from src.data.database import connect
 from src.ml.predict import apply_policy, load_predictions
 
 TEAL = "#087f79"
-BLUE = "#486cd9"
-INK = "#15233a"
-MUTED = "#52627a"
-RISK = "#b84b55"
-GRID = "#e6ecf4"
+COBALT = "#143da6"
+BLUE = "#537cea"
+INK = "#111e44"
+MUTED = "#4d5e80"
+RISK = "#ae3656"
+GRID = "#e5ebf7"
 
 
 def page_header(title: str, subtitle: str, section: str = "") -> None:
     label = f'<p class="aia-kicker">{escape(section)}</p>' if section else ""
-    st.html(f'{label}<h1 class="aia-page-title">{escape(title)}</h1>'
-            f'<p class="aia-subtitle">{escape(subtitle)}</p>')
+    st.html(f'<header class="aia-heading">{label}<h1 class="aia-page-title">{escape(title)}</h1>'
+            f'<p class="aia-subtitle">{escape(subtitle)}</p></header>')
 
 
 def percent(value: float | None, digits: int = 1) -> str:
@@ -35,7 +37,7 @@ def _options(stamp: int) -> dict:
         return filter_options(conn)
 
 
-def filter_bar(key: str, dates: bool = True) -> Filters:
+def filter_bar(key: str, dates: bool = True, *, initial_dates: tuple[date, date] | None = None) -> Filters:
     options = _options(config.DATABASE.stat().st_mtime_ns)
     columns = st.columns([1, 1.15, 1.35] if dates else 2)
     with columns[0]:
@@ -51,7 +53,8 @@ def filter_bar(key: str, dates: bool = True) -> Filters:
     start = end = None
     if dates:
         with columns[2]:
-            selected = st.date_input("Activity date range", (options["start"], options["end"]),
+            date_window = initial_dates or (options["start"], options["end"])
+            selected = st.date_input("Activity date range", date_window,
                                      min_value=options["start"], max_value=options["end"], key=f"{key}_dates")
         if len(selected) != 2:
             st.info("Choose both dates to apply the activity window.")

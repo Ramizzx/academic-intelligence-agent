@@ -1,8 +1,13 @@
 import streamlit as st
 
-from src import ui
+from src import branding, ui
 
 ui.page_header("About & Architecture", "An independent portfolio demonstration for academic operations teams.")
+st.html(f'<div class="aia-credit"><img src="{branding.image_url(branding.WORDMARK)}" '
+        'alt="Great Learning 12-year anniversary wordmark">'
+        '<div><strong>Brand inspiration · Great Learning</strong>'
+        '<p>Academic Intelligence Agent is an independent portfolio project. '
+        'All learner records, policies, and results are synthetic.</p></div></div>')
 st.subheader("From weekly activity to academic decisions")
 st.write("This demo brings learner attendance, coursework, engagement, and support signals into one workflow for monitoring cohorts, reviewing dropout risk, investigating changes, and preparing stakeholder reports.")
 left, right = st.columns(2)

@@ -11,8 +11,8 @@ Run `python scripts/bootstrap.py` and `streamlit run app.py` before the intervie
 | Time | Screen | What to show |
 | --- | --- | --- |
 | 0:00–0:30 | Executive Overview | Explain the weekly decision workflow. Show the cohort and program filters, observed completion and dropout, and the separately scored high-risk learners. Read the displayed denominators. |
-| 0:30–1:10 | Cohort Analytics | Select **AI Engineering Cohort E (C25)** and compare two-week attendance windows through 30 November. Point to the valid denominator in each period, the affected learner segments and the associated engagement or assignment change. Say what you would verify before changing the delivery schedule. |
-| 1:10–1:55 | Learner Intelligence and Explainable AI | Open the highest-ranked active learner, **L04898** with the default seed. Read the eight-week probability and the intervention rule. Open **Explainable AI**, show which signals raise or lower the score, and identify the SHAP output units. |
+| 0:30–1:10 | Cohort Analytics | Select **AI Engineering Cohort E (C25)** in the overview’s **Attendance watch**, then open its investigation. Point to the attendance denominators, the affected learner segments, and the associated engagement or assignment change. |
+| 1:10–1:55 | Learner Intelligence and Explainable AI | Open the highest-ranked active learner, **L04898** with the default seed. Save the profile to your session watchlist, then open **Explain this prediction**. Show which signals raise or lower the score and identify the SHAP output units. |
 | 1:55–2:30 | AI Copilot | Ask “What is our policy for learners with overdue assignments?” Open the cited document section and explain that the offline answer came from the fictional policy library. |
 | 2:30–3:00 | Automated Briefings and Model Evaluation | Generate the weekly Program Manager briefing and point to the download. End on the chosen model’s test PR-AUC, positive-class prevalence and Brier score, using the values shown in the app. |
 

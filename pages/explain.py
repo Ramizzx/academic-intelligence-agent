@@ -6,10 +6,18 @@ from src import config, ui
 from src.analytics.metrics import Filters
 from src.experiments.interventions import recommend
 from src.ml.explain import explain_global, explain_learner
+from src.watchlist import save_learner_button
 
 ui.page_header("Explainable AI", "See how the trained model uses academic signals across learners and within a single prediction.")
 predictions = ui.prediction_scope(Filters())
-global_tab, local_tab = st.tabs(["Global explanation", "Single learner"])
+learner_ids = predictions["learner_id"].tolist()
+requested_learner = st.query_params.get("learner")
+if not learner_ids:
+    st.info("There are no scored active learners to explain.")
+    st.stop()
+requested_index = learner_ids.index(requested_learner) if requested_learner in learner_ids else None
+global_tab, local_tab = st.tabs(["Global explanation", "Single learner"],
+                               default="Single learner" if requested_index is not None else "Global explanation")
 
 
 @st.cache_data(show_spinner="Calculating SHAP values…")
@@ -24,7 +32,7 @@ with global_tab:
     left, right = st.columns([1, 1.25])
     with left, st.container(border=True):
         st.subheader("Global feature importance")
-        bars = go.Figure(go.Bar(x=importance.values, y=importance.index, orientation="h", marker_color=ui.TEAL))
+        bars = go.Figure(go.Bar(x=importance.values, y=importance.index, orientation="h", marker_color=ui.COBALT))
         bars.update_xaxes(title="Mean absolute SHAP contribution")
         ui.chart(bars, height=382, legend=False)
     with right, st.container(border=True):
@@ -34,7 +42,7 @@ with global_tab:
         position = sample["feature_label"].map(labels).astype(float) + np.random.default_rng(7).uniform(-.22, .22, len(sample))
         fig = go.Figure(go.Scattergl(x=sample["contribution"], y=position, text=sample["feature_label"], mode="markers",
                                     marker={"size": 6, "opacity": .60, "color": sample["relative_value"].fillna(.5),
-                                            "colorscale": [[0, "#4c6edb"], [1, "#d16e55"]], "cmin": 0, "cmax": 1,
+                                            "colorscale": [[0, ui.COBALT], [1, "#cc8140"]], "cmin": 0, "cmax": 1,
                                             "colorbar": {"tickvals": [0, 1], "ticktext": ["Low", "High"]}, "showscale": True},
                                     hovertemplate="%{text}<br>Contribution %{x:.3f}<extra></extra>"))
         fig.add_vline(x=0, line_color="#8191aa", line_width=1)
@@ -44,7 +52,7 @@ with global_tab:
     st.caption(f"Explanations use a reproducible sample of {values['learner_id'].nunique():,} active learners. Color reflects relative feature value where numeric.")
 
 with local_tab:
-    learner = st.selectbox("Learner", predictions["learner_id"].tolist(), key="shap_learner")
+    learner = st.selectbox("Learner", learner_ids, index=requested_index or 0, key="shap_learner")
     detail = explain_learner(config.DATABASE, config.ARTIFACTS, learner)
     row = predictions.loc[predictions["learner_id"].eq(learner)].iloc[0]
     action = recommend(row)
@@ -70,4 +78,5 @@ with local_tab:
     st.caption(f"Contributions use the model's {detail['output_scale']} scale. The displayed risk comes from the prediction pipeline. SHAP describes model behavior and cannot establish a cause.")
     st.markdown(f"**Suggested action · {action['intervention']}**")
     st.write(action["rationale"])
+    save_learner_button(learner)
     ui.table(top, {"feature_label": "Signal", "display_value": "Observed value", "contribution": "SHAP contribution"}, height=240)

@@ -115,7 +115,7 @@ def generate_briefing(db_path: Path, artifacts_dir: Path, audience: str, kind: s
     markdown = [f"# {title}", "", *metadata]
     html = ["<!doctype html><html lang='en'><meta charset='utf-8'>",
             f"<title>{escape(title)}</title>",
-            "<style>body{max-width:820px;margin:3rem auto;padding:0 1rem;font:16px/1.6 system-ui;color:#15233a}h1,h2{line-height:1.2}h2{color:#087f79}</style>",
+            "<style>body{max-width:820px;margin:3rem auto;padding:0 1rem;font:16px/1.6 system-ui;color:#111e44}h1,h2{line-height:1.2}h2{color:#143da6}</style>",
             f"<body><h1>{escape(title)}</h1>", *(f"<p>{escape(line)}</p>" for line in metadata)]
     for heading, lines in sections.items():
         markdown.extend(["", f"## {heading}", "", *(f"- {line}" for line in lines)])

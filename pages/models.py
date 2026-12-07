@@ -54,7 +54,7 @@ with threshold_tab:
     points = pd.DataFrame([threshold_tradeoff(evaluation["test_outcomes"], evaluation["test_probabilities"],
                                              p / 100, capacity) for p in range(5, 96, 5)])
     fig = go.Figure()
-    for name, color in (("precision", ui.TEAL), ("recall", ui.BLUE)):
+    for name, color in (("precision", ui.COBALT), ("recall", ui.BLUE)):
         fig.add_scatter(x=points["threshold"], y=points[name], name=name.title(), mode="lines+markers",
                         line={"color": color, "width": 2.5}, hovertemplate="At %{x:.0%}: %{y:.1%}<extra></extra>")
     fig.add_vline(x=threshold, line_color=ui.MUTED, line_dash="dash")
@@ -72,7 +72,7 @@ with validation:
         fig = go.Figure()
         fig.add_scatter(x=[0, 1], y=[0, 1], name="Reference", line={"color": ui.MUTED, "dash": "dot"})
         fig.add_scatter(x=calibration["mean_predicted"], y=calibration["observed_rate"], mode="lines+markers",
-                        name=chosen, line={"color": ui.TEAL, "width": 2.5})
+                        name=chosen, line={"color": ui.COBALT, "width": 2.5})
         fig.update_xaxes(title="Mean predicted probability", range=[0, 1], tickformat=".0%")
         fig.update_yaxes(title="Observed dropout rate", range=[0, 1], tickformat=".0%")
         ui.chart(fig)

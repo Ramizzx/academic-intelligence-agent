@@ -42,7 +42,7 @@ with experiment_tab:
     with left, st.container(border=True):
         st.subheader("Simulated outcome by group")
         fig = go.Figure(go.Bar(x=["Control", "Treatment"], y=[study["control_rate"], study["treatment_rate"]],
-                               marker_color=[ui.BLUE, ui.TEAL], hovertemplate="%{x}: %{y:.1%}<extra></extra>"))
+                               marker_color=[ui.BLUE, ui.COBALT], hovertemplate="%{x}: %{y:.1%}<extra></extra>"))
         fig.update_yaxes(tickformat=".0%", range=[0, 1])
         ui.chart(fig, height=280, legend=False)
     with right, st.container(border=True):

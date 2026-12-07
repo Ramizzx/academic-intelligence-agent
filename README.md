@@ -4,14 +4,18 @@
 
 Academic operations teams need to know which cohorts are slipping, which learners could benefit from support, and what evidence backs each recommendation. Academic Intelligence Agent is a local Streamlit application that brings those decisions into one workflow. It generates its own synthetic learning activity, trains a real dropout model, explains predictions with SHAP, and answers academic questions through a controlled analytical and policy copilot.
 
-**Independent portfolio demonstration.** The 5,000 learners, 25 cohorts, six programs, policies, and experiments are fictional. Model metrics measure performance within the simulation.
+**Independent portfolio demonstration.** The 5,000 learners, 25 cohorts, six programs, policies, and experiments are fictional. Model metrics measure performance within the simulation. The interface uses the supplied Great Learning visual assets as a branding reference.
 
 ## Product demo
+
+[Open the live demo on Vercel](https://academic-intelligence-agent.vercel.app/).
 
 ![Executive Overview showing live-computed synthetic academic KPIs and engagement trends](docs/screenshots/executive-overview.png)
 
 <details>
-<summary>See the learner SHAP waterfall and cited policy answer</summary>
+<summary>See the cohort comparison, learner SHAP waterfall, and cited policy answer</summary>
+
+![Side-by-side comparison of academic measures across two cohorts](docs/screenshots/cohort-comparison.png)
 
 ![Individual dropout-risk explanation with a SHAP waterfall](docs/screenshots/learner-explanation.png)
 
@@ -19,9 +23,9 @@ Academic operations teams need to know which cohorts are slipping, which learner
 
 </details>
 
-1. Open **Executive Overview** to inspect program health and matured outcomes.
-2. In **Cohort Analytics**, choose **AI Engineering Cohort E** and investigate attendance across two-week windows. Check the period denominators and concurrent changes in engagement and assignments.
-3. In **Learner Intelligence**, open a high-risk profile and review the associated SHAP waterfall in **Explainable AI**. In **AI Copilot**, ask “What is our policy for learners with overdue assignments?” to see a cited fictional policy.
+1. Open **Executive Overview** to inspect program health, matured outcomes, and the **Attendance watch**.
+2. Select **AI Engineering Cohort E** in the watch panel and open its two-week investigation. Use **Compare two cohorts** in Cohort Analytics to inspect scoped KPI gaps and export the comparison.
+3. In **Learner Intelligence**, save a high-risk profile to your session watchlist, export the filtered queue, and follow the profile link to its SHAP waterfall. In **AI Copilot**, ask “What is our policy for learners with overdue assignments?” to see a cited fictional policy.
 4. Generate a **Weekly cohort performance** briefing and download the evidence in Markdown, HTML, or CSV.
 
 The [interview walkthrough](docs/INTERVIEW_WALKTHROUGH.md) includes a spoken introduction, a timed demo, and 20 technical Q&As.
