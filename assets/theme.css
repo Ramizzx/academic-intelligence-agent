@@ -1,0 +1,20 @@
+[data-testid="stAppViewContainer"] {background: #f7f9fc;}
+[data-testid="stHeader"] {background: transparent;}
+[data-testid="stSidebar"] {background: #ffffff; border-right: 1px solid #e4eaf2;}
+[data-testid="stSidebar"] hr {margin: 1rem 0;}
+[data-testid="stSidebarUserContent"] {padding-top: 2.15rem;}
+[data-testid="stPageLink-NavLink"] {white-space: normal;}
+[data-testid="stPageLink-NavLink"] p {white-space: normal; overflow-wrap: anywhere; line-height: 1.25;}
+.block-container {max-width: 1350px; padding: 2.7rem 3rem 4rem;}
+h1, h2, h3 {letter-spacing: -.035em;}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {color: #52627a;}
+[data-testid="stMetric"] {background: #fff; border: 1px solid #e3eaf2; border-radius: 12px; padding: 14px 16px; min-height: 94px;}
+[data-testid="stMetricLabel"] p {color: #52627a; font-weight: 600; font-size: .79rem;}
+[data-testid="stMetricValue"] {font-weight: 700; line-height: 1.2; font-size: 1.85rem; color: #15233a;}
+[data-testid="stVerticalBlockBorderWrapper"] > div {border-color: #e3eaf2; border-radius: 14px;}
+.aia-brand {display: flex; align-items: center; gap: 10px; margin: 0 0 1.6rem; color: #142238; font-size: .95rem; font-weight: 750; line-height: 1.16;}
+.aia-brand-mark {width: 32px; height: 32px; display: grid; place-items: center; flex: none; border-radius: 8px; color: #fff; background: #087f79; font: 700 .77rem sans-serif; letter-spacing: -.04em;}
+.aia-kicker {font-size: .72rem; font-weight: 750; letter-spacing: .12em; color: #087f79; text-transform: uppercase; margin: 0 0 .28rem;}
+.aia-page-title {font-size: clamp(2rem, 4vw, 2.85rem); line-height: 1.08; color: #15233a; margin: 0 0 .62rem; font-weight: 750; letter-spacing: -.055em;}
+.aia-subtitle {font-size: 1rem; color: #52627a; margin: 0 0 .38rem; max-width: 760px;}
+@media (max-width: 700px) {.block-container {padding: 2.6rem 1.25rem;}}
